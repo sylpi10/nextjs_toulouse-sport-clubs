@@ -1,0 +1,49 @@
+main.main {
+    background-size: contain;
+    background-position: center;
+    background-attachment: fixed;
+    width: 100%;
+    &.home-main {
+        min-width: 100%;
+        background-image: url("/images/bg.webp");
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: 10%;
+    }
+}
+.full-map path:not(.district) {
+    pointer-events: none;
+}
+
+.district {
+    cursor: pointer;
+}
+.district:hover {
+    opacity: 0.8;
+}
+.district[aria-pressed="true"] {
+    fill: firebrick;
+}
+
+/* Les tracés décoratifs au-dessus des zones ne doivent pas capter la souris */
+.full-map path:not(.district) {
+    pointer-events: none;
+}
+
+.full-map {
+    width: 500px;
+    margin: auto;
+    @media (max-width: 500px) {
+        width: 400px;
+        padding-left: 20px;
+    }
+    @media (max-width: 400px) {
+        width: 360px;
+        padding-left: 20px;
+    }
+}
+.postal-code-label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #fff !important;
+}

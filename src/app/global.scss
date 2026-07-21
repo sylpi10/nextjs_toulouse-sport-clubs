@@ -1,0 +1,37 @@
+@import "components/cityMap.scss";
+@import "components/clubList.scss";
+@import "components/searchForm.scss";
+@import "components/clubDetails.scss";
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    font-family: "roboto";
+    scroll-behavior: smooth;
+}
+
+.main-title {
+    background-color: #fff;
+    text-align: center;
+    padding: 12px;
+    color: #d8522a;
+    margin: 0;
+    font-family: "freshman", "sans-serif";
+    font-size: 2rem;
+}
+
+.data-source {
+    background-color: #fff;
+    padding: 8px 0;
+    width: 100%;
+    margin: 0;
+}
+
+@font-face {
+    font-family: "freshman";
+    src: url("/fonts/Freshman.ttf") format("truetype");
+}

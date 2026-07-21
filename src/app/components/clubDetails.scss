@@ -1,0 +1,210 @@
+.maindetails {
+    display: flex;
+    background-color: #000;
+    margin: 0;
+    background-image: url("/images/back.webp");
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: 75% 64%;
+    padding: 0 0 100px 0;
+    .club-details-container {
+        width: 100%;
+        /* @media (min-width: 1260px) {
+            padding: 0 10%;
+        } */
+        margin: 0 auto;
+        .main-title-wrapper {
+            background-color: #fff;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: 20px;
+            position: relative;
+            @media (max-width: 1048px) {
+                flex-direction: column;
+            }
+            h1 {
+                margin: auto;
+                font-size: 2rem;
+            }
+            a {
+                margin-right: auto;
+                background-color: #111827;
+                color: #fff;
+                padding: 8px 12px;
+                border-radius: 4px;
+                text-decoration: none;
+                font-size: 1rem;
+                position: absolute;
+                left: 30px;
+                display: flex;
+                align-items: center;
+                @media (max-width: 1048px) {
+                    position: relative;
+                    left: unset;
+                    margin: auto;
+                }
+                &:hover {
+                    background-color: #d8522a;
+                }
+            }
+        }
+
+        main.main {
+            display: flex;
+            gap: 18px;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        .club-details-head {
+            display: flex;
+            width: 100%;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+            gap: 10px;
+            padding: 14px;
+            border-radius: 10px;
+            backdrop-filter: blur(4px);
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid #dcdcdc;
+            flex-wrap: wrap;
+            .infos-wrapper {
+                /* width: 50%; */
+                height: fit-content;
+                margin: auto 0;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                justify-content: flex-start;
+                align-items: flex-start;
+                .discipline {
+                    font-weight: 600;
+                    line-height: 1;
+                    font-size: 1.6rem;
+                    text-transform: uppercase;
+                    color: #d8522a;
+                    margin: 0;
+                }
+                a.website-link {
+                    font-size: 1.3rem;
+                    text-transform: uppercase;
+                    background-color: #111827;
+                    color: #fff;
+                    padding: 8px 16px;
+                    border-radius: 4px;
+                    text-decoration: none;
+                    &:hover {
+                        background-color: #d8522a;
+                    }
+                }
+            }
+            address {
+                font-size: 1.3rem;
+                text-transform: uppercase;
+                padding: 4px 24px;
+                border-radius: 4px;
+                text-decoration: none;
+            }
+        }
+    }
+}
+.club-details-section {
+    padding: 14px;
+    border-radius: 10px;
+    /* background: rgba(255, 255, 255, 0.4); */
+    border: 1px solid #dcdcdc;
+    backdrop-filter: blur(6px);
+    width: 100%;
+    &.localisation {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+}
+
+.club-details-section h4 {
+    margin: 0 0 10px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.4rem;
+}
+
+.public-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    .public-badge {
+        border-radius: 999px;
+        padding: 7px 10px;
+        font-size: 1rem;
+        /* border: 1px solid #c7c7c7; */
+        &.is-active {
+            background: green;
+            color: #fff;
+            border-color: #132140;
+        }
+        &.is-inactive {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+    }
+}
+
+.meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 10px 14px;
+    & > div {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 10px;
+        border: 1px solid #e6e6e6;
+        border-radius: 8px;
+        background: #fff;
+    }
+    .meta-label {
+        font-size: 1.2rem;
+        color: #d8522a;
+    }
+    .raw-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(220px, 1fr));
+        gap: 10px 14px;
+        margin: 0;
+    }
+    .raw-item {
+        padding: 10px;
+        border: 1px solid #ececec;
+        border-radius: 8px;
+        background: #fff;
+        dt {
+            margin: 0 0 4px;
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+        dd {
+            margin: 0;
+            color: #111827;
+            word-break: break-word;
+        }
+    }
+}
+
+@media (max-width: 860px) {
+    .club-details-wrapper {
+        width: 95%;
+    }
+
+    .meta-grid,
+    .raw-grid {
+        grid-template-columns: 1fr;
+    }
+}

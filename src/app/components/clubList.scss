@@ -1,0 +1,195 @@
+.result-count {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    background-color: #fff;
+    padding: 12px;
+    gap: 4px 24px;
+    /* width: fit-content; */
+    font-size: 1.3rem;
+    margin: 0;
+    align-items: center;
+    p {
+        text-align: center;
+        @media (max-width: 768px) {
+            margin: 0;
+        }
+    }
+    .queried-sport {
+        font-weight: bold;
+        color: #d8522a;
+    }
+    .queried-postals {
+        font-weight: bold;
+        color: #d8522a;
+    }
+    .pagination-btns {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        @media (max-width: 1048px) {
+            width: 100%;
+            margin: auto;
+            justify-content: center;
+        }
+        @media (max-width: 768px) {
+            flex-wrap: wrap;
+            span.counter {
+                font-size: 1.3rem;
+                width: 100%;
+                text-align: center;
+            }
+        }
+    }
+    button {
+        background-color: #0b132b;
+        height: 48px;
+        border: none;
+        border-radius: 4px;
+        color: #fff;
+        font-size: 1rem;
+        cursor: pointer;
+        min-width: 140px;
+        &:disabled {
+            opacity: 0.6;
+        }
+        &:hover {
+            background-color: #0b132b;
+        }
+    }
+}
+
+// au scroll
+.result-wrapper.fixed-active {
+    padding-top: 88px;
+    @media (max-width: 768px) {
+        padding-top: 210px;
+    }
+}
+
+.result-count.fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.clubs-list {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 12px;
+    padding-left: 0;
+    @media (max-width: 1048px) {
+        width: 100%;
+        overflow: hidden;
+        margin: 20px auto;
+    }
+}
+
+.clubs-list li.club-item {
+    width: 20%;
+    min-width: 280px;
+    padding: 0;
+    border-radius: 20px 0 20px 0;
+    padding: 0;
+    height: fit-content;
+    /* min-height: 280px; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    backdrop-filter: blur(10px);
+    border: 1px solid #d8522a;
+    transition: transform 0.3s ease-in-out;
+    background-color: rgba(255, 255, 255, 0.8);
+    overflow: hidden;
+    &:hover {
+        /* background-color: rgba(333, 333, 333, 0.9); */
+        background-color: #0b132b;
+        .club-data {
+            transform: scale(1.04);
+            .details-link {
+                color: #fff;
+                .club-address .postal-code {
+                    color: #fff;
+                }
+            }
+        }
+    }
+    /* background-color: rgba(255, 255, 255, 0.8); */
+    .club-data {
+        transition: transform 0.3s ease-in-out;
+        display: flex;
+        padding-top: 16px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 14px;
+        overflow: hidden;
+        width: 100%;
+        .details-link {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            min-height: 240px;
+            text-decoration: none;
+            color: #333;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 14px;
+            overflow: hidden;
+            height: fit-content;
+            margin: 0;
+            padding: 0;
+            .club-name {
+                margin: 0;
+                padding: 0;
+                font-size: 1.4rem;
+                text-align: center;
+                width: 96%;
+                font-weight: bold;
+            }
+            .discipline-label {
+                width: 100%;
+                max-width: 100%;
+                padding: 8px;
+                text-align: center;
+                font-size: 1.2rem;
+                color: #fff;
+                font-family: "freshman";
+                background-color: #d8522a;
+            }
+            .club-address {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                font-size: 1.2rem;
+                width: 90%;
+                font-weight: bold;
+                p {
+                    margin: 0;
+                    padding-bottom: 16px;
+                    border-bottom: 1px solid #fff;
+                }
+                span.postal-code {
+                    font-weight: bold;
+                    margin-top: 16px;
+                    font-style: normal;
+                    font-size: 1.4rem;
+                    color: #333;
+                }
+            }
+        }
+
+        .club-link {
+            color: #d8522a;
+            font-weight: bold;
+        }
+    }
+}
