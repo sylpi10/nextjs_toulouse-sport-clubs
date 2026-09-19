@@ -9,6 +9,9 @@ out/
 .env
 .env.local
 .env.*.local
+.env.deploy
+
+server.js
 
 # logs
 npm-debug.log*

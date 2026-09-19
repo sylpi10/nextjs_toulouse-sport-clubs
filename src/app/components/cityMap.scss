@@ -29,6 +29,9 @@ main.main {
 .full-map path:not(.district) {
     pointer-events: none;
 }
+.full-map path:focus {
+    outline: unset !important;
+}
 
 .full-map {
     width: 500px;
