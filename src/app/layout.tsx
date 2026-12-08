@@ -7,7 +7,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr">
-      <body>{children}</body>
+      <body>
+        {children}
+        <footer className="site-footer">
+          <p>
+            Réalisé par{" "}
+            <a
+              href="https://sylvainpillet.com/developpeur-web-toulouse"
+              target="_blank"
+              rel="noopener"
+            >
+              Sylvain Pillet – Développeur web à Toulouse
+            </a>
+          </p>
+        </footer>
+      </body>
     </html>
   );
 }
