@@ -130,3 +130,45 @@ hr {
     }
 }
 
+// Silhouettes sportives en fond, disposition aléatoire + petit parallaxe
+.sports-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+
+    img {
+        position: absolute;
+        width: auto;
+        opacity: 0.12;
+        // images à fond transparent (détourées à partir du blanc)
+        // décalage max de 180px pour que les silhouettes ne sortent pas de l'écran
+        transform: translate3d(
+                0,
+                calc(-1px * min(var(--sy, 0) * var(--speed), 180)),
+                0
+            )
+            rotate(var(--rot)) scaleX(var(--flip));
+        will-change: transform;
+        animation: sports-fade-in 0.8s ease-out both;
+    }
+
+    // sur petit écran : 2 silhouettes, plus petites
+    @media (max-width: 640px) {
+        img {
+            max-height: 18vh;
+            opacity: 0.24;
+        }
+
+        img:nth-child(3) {
+            display: none;
+        }
+    }
+}
+
+@keyframes sports-fade-in {
+    from {
+        opacity: 0;
+    }
+}

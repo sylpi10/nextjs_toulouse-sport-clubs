@@ -1,4 +1,5 @@
 import "./global.scss";
+import SportsBackdrop from "./components/SportsBackdrop";
 
 export default function RootLayout({
   children,
@@ -8,6 +9,7 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body>
+        <SportsBackdrop />
         {children}
         <footer className="site-footer">
           <p>
