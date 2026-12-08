@@ -11,6 +11,8 @@ out/
 .env.*.local
 .env.deploy
 
+tsconfig.tsbuildinfo
+
 server.js
 
 # logs
