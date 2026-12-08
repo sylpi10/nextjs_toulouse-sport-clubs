@@ -1,6 +1,5 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
 import ClubItem from "@/app/components/ClubItem";
 import { ClubsQuery } from "../hooks/useClubsQuery";
 
@@ -24,21 +23,6 @@ export default function ClubList({
   onPrev,
   onNext,
 }: Props) {
-  const [isFixed, setIsFixed] = useState(false);
-  const wrapperRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const onScroll = () => {
-      if (!wrapperRef.current) return;
-      const { top } = wrapperRef.current.getBoundingClientRect();
-      setIsFixed(top <= 0);
-    };
-
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   const total = data.total_count ?? data.results?.length ?? 0;
   const offset = data.offset ?? 0;
   const limit = (data.limit ?? total) || 50;
@@ -53,12 +37,8 @@ export default function ClubList({
       : query.selectedPostals.join(", ");
 
   return (
-    <div
-      ref={wrapperRef}
-      className={`result-wrapper ${isFixed ? "fixed-active" : ""}`}
-      id="club-list"
-    >
-      <div className={`result-count ${isFixed ? "fixed" : ""}`}>
+    <div className="result-wrapper" id="club-list">
+      <div className="result-count">
         <p>
           <span className="">{total}</span> résultats pour:{" "}
           <span className="queried-sport"> {queriedSport}</span>

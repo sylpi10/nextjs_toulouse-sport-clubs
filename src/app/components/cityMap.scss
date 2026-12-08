@@ -1,52 +1,49 @@
 main.main {
-    background-size: contain;
-    background-position: center;
-    background-attachment: fixed;
     width: 100%;
-    &.home-main {
-        min-width: 100%;
-        background-image: url("/images/bg.webp");
-        background-repeat: no-repeat;
-        background-size: cover;
-        background-position: 10%;
-    }
-}
-.full-map path:not(.district) {
-    pointer-events: none;
-}
-
-.district {
-    cursor: pointer;
-}
-.district:hover {
-    opacity: 0.8;
-}
-.district[aria-pressed="true"] {
-    fill: firebrick;
-}
-
-/* Les tracés décoratifs au-dessus des zones ne doivent pas capter la souris */
-.full-map path:not(.district) {
-    pointer-events: none;
-}
-.full-map path:focus {
-    outline: unset !important;
 }
 
 .full-map {
-    width: 500px;
-    margin: auto;
-    @media (max-width: 500px) {
-        width: 400px;
-        padding-left: 20px;
+    width: 100%;
+    max-width: 540px;
+    height: auto;
+    user-select: none;
+    filter: drop-shadow(0 2px 0 rgba(22, 25, 31, 0.25));
+
+    path:not(.district) {
+        pointer-events: none;
     }
-    @media (max-width: 400px) {
-        width: 360px;
-        padding-left: 20px;
+
+    path:focus {
+        outline: none;
     }
 }
+
+// Le CSS prend le pas sur l'attribut fill="" du SVG
+.district {
+    fill: var(--brick);
+    stroke: var(--paper);
+    stroke-width: 1.5px;
+    cursor: pointer;
+    transition: fill 0.15s ease-out;
+
+    &:hover {
+        fill: #a8371e;
+    }
+
+    &:focus-visible {
+        stroke: var(--ink);
+        stroke-width: 3px;
+    }
+
+    // quartier sélectionné : encre
+    &[aria-pressed="true"] {
+        fill: var(--ink);
+    }
+}
+
 .postal-code-label {
-    font-size: 0.9rem;
-    font-weight: bold;
-    color: #fff !important;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
 }

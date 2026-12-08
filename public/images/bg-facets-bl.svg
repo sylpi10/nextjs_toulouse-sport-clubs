@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="900 0 700 520">
+  <!-- mêmes facettes que bg-facets.svg, retournées pour le coin bas gauche -->
+  <g transform="rotate(180 1250 260)">
+  <!-- facettes chaudes en haut à droite -->
+  <g>
+    <polygon points="900,0 1150,0 1040,130" fill="#f6d2b8" opacity="0.55"/>
+    <polygon points="1040,130 1150,0 1260,170" fill="#f2a07b" opacity="0.3"/>
+    <polygon points="1150,0 1600,0 1430,190" fill="#e8613f" opacity="0.28"/>
+    <polygon points="1150,0 1430,190 1260,170" fill="#f4b08f" opacity="0.4"/>
+    <polygon points="1430,190 1600,0 1600,400" fill="#f6c39a" opacity="0.5"/>
+    <polygon points="1260,170 1430,190 1330,330" fill="#ef8a6a" opacity="0.25"/>
+    <polygon points="1430,190 1600,400 1330,330" fill="#e8613f" opacity="0.18"/>
+    <polygon points="1600,400 1330,330 1520,520" fill="#f6d2b8" opacity="0.35"/>
+  </g>
+
+  </g>
+</svg>

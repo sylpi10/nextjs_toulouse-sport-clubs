@@ -3,54 +3,124 @@
 @import "components/searchForm.scss";
 @import "components/clubDetails.scss";
 
-html,
-body {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    font-family: "roboto";
-    scroll-behavior: smooth;
-}
-
-.main-title {
-    background-color: #fff;
-    text-align: center;
-    padding: 12px;
-    color: #d8522a;
-    margin: 0;
-    font-family: "freshman", "sans-serif";
-    font-size: 2rem;
-}
-
-.data-source {
-    background-color: #fff;
-    padding: 8px 0;
-    width: 100%;
-    margin: 0;
+// Palette : papier / encre / brique toulousaine
+:root {
+    --paper: #f3eee4;
+    --paper-dark: #e8e0d1;
+    --ink: #16191f;
+    --muted: #554e44;
+    --line: #d6cdbd;
+    --brick: #c8472a;
+    --brick-light: #e7b9a6;
+    --white: #fffdf8;
 }
 
 @font-face {
     font-family: "freshman";
     src: url("/fonts/Freshman.ttf") format("truetype");
+    font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    line-height: 1.5;
+    position: relative;
+    isolation: isolate;
+
+    // Fond fixe : facettes en haut à droite et en bas à gauche,
+    // chacune ancrée dans son coin pour rester visible quel que soit l'écran.
+    // Pseudo-élément fixed plutôt que background-attachment (cassé sur iOS).
+    &::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background:
+            url("/images/bg-facets.svg") right top / clamp(260px, 44vw, 760px)
+                auto no-repeat,
+            url("/images/bg-facets-bl.svg") left bottom /
+                clamp(220px, 36vw, 620px) auto no-repeat;
+        pointer-events: none;
+    }
+}
+
+a {
+    color: inherit;
+}
+
+.container {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.main-title {
+    margin: 0;
+    padding: 40px 0 24px;
+    font-family: "freshman", sans-serif;
+    font-weight: normal;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.1;
+    color: var(--ink);
+
+    em {
+        font-style: normal;
+        color: var(--brick);
+    }
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 48px 0 0;
+}
+
+.data-source {
+    margin: 0;
+    padding: 12px 24px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
 }
 
 .site-footer {
-    background-color: #fff;
-    text-align: center;
-    padding: 16px;
     margin-top: auto;
+    padding: 18px;
+    text-align: center;
     font-size: 0.9rem;
-    color: #555;
+    color: var(--paper);
+    background-color: var(--ink);
 
     p {
         margin: 0;
     }
 
     a {
-        color: #d8522a;
-        font-weight: 500;
+        color: var(--brick-light);
         text-decoration: none;
 
         &:hover,
@@ -59,3 +129,4 @@ body {
         }
     }
 }
+

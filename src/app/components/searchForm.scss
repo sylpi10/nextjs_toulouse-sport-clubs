@@ -1,88 +1,101 @@
 .search-wrapper {
-    display: flex;
-    align-content: center;
-    justify-content: space-around;
-    flex-direction: row;
-    min-height: 70vh;
-    background-color: rgba(000, 000, 000, 0.6);
+    display: grid;
+    grid-template-columns: minmax(300px, 420px) 1fr;
+    align-items: center;
+    gap: 48px;
+    padding: 32px 0 48px;
+    border-top: 2px solid var(--ink);
+
+    @media (max-width: 1048px) {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
 
     form {
-        color: #fff;
-        height: fit-content;
-        margin: auto 0;
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 12px;
-        min-height: 300px;
-        width: 400px;
-        @media (max-width: 500px) {
-            width: 360px;
-        }
-        min-width: 300px;
-        /* background-color: rgba(255, 255, 255, 0.6); */
-        border-radius: 4px;
-        backdrop-filter: blur(10px);
-        /* border: solid 1px rgba(255, 255, 255, 0.1); */
-        box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        gap: 20px;
+        width: 100%;
+
         .input-wrapper {
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 12px;
-            width: 100%;
-            font-size: 1.4rem;
+            gap: 8px;
+
+            label {
+                font-size: 0.8rem;
+                font-weight: 600;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--muted);
+            }
+
             input {
-                height: 40px;
-                width: 80%;
-                border: 1px solid #d8522a;
-                border-radius: 6px;
-                padding: 0 12px;
+                height: 52px;
+                width: 100%;
+                padding: 0 14px;
+                font-size: 1.1rem;
+                color: var(--ink);
+                background: var(--white);
+                border: 2px solid var(--ink);
+                border-radius: 4px;
+
+                &::placeholder {
+                    color: #a39a8a;
+                }
+
                 &:focus {
-                    outline: none;
-                    border-color: #0b132b;
+                    outline: 3px solid var(--brick-light);
+                    outline-offset: 0;
                 }
             }
         }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+
+            input {
+                width: 18px;
+                height: 18px;
+                margin: 0;
+                accent-color: var(--brick);
+            }
+        }
+
         button {
-            width: 90%;
-            border-radius: 6px;
-            background-color: #d8522a;
-            height: 48px;
-            border: none;
-            color: #fff;
-            text-transform: uppercase;
-            font-weight: bold;
-            font-size: 1.2rem;
+            height: 52px;
+            padding: 0;
+            border: 0;
+            border-radius: 4px;
+            background-color: var(--brick);
             cursor: pointer;
+            transition: background-color 0.15s ease-out;
+
+            &:hover {
+                background-color: var(--ink);
+            }
+
             a {
-                width: 100%;
                 display: flex;
-                justify-content: center;
                 align-items: center;
+                justify-content: center;
+                width: 100%;
+                height: 100%;
+                color: var(--white);
                 text-decoration: none;
-                color: #fff;
+                font-weight: 700;
+                font-size: 1rem;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
             }
         }
     }
 
     .map-wrapper {
-        margin: auto 0;
-    }
-}
-
-@media (max-width: 1048px) {
-    .search-wrapper {
-        flex-direction: column;
+        display: flex;
         justify-content: center;
-        margin: auto;
-        padding: 20px 0;
-        gap: 12px;
-        .map-wrapper,
-        form {
-            margin: auto;
-        }
     }
 }

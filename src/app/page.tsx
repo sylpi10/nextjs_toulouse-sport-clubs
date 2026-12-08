@@ -25,7 +25,7 @@ export default function Page() {
     <main className="main home-main">
       <section className="container">
         <h1 className="main-title">
-          Trouve un club de sport dans ton quartier !
+          Trouve un club de sport <em>dans ton quartier</em>
         </h1>
 
         <div className="search-wrapper">
